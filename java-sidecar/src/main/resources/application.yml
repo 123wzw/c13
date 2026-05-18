@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: trace-sidecar
+
+server:
+  port: 8080
+  port:
+    fallback: 8081
+
+grpc:
+  server:
+    port: 50051
+    port:
+      fallback: 50052
+
+jaeger:
+  endpoint: http://localhost:14250
+
+service:
+  name: java-trace-sidecar
+
+logging:
+  level:
+    com.crosslang.trace: DEBUG
+    io.opentelemetry: INFO

@@ -1,0 +1,4 @@
+@echo off
+set PYTHONPATH=%~dp0;%PYTHONPATH%
+set PYTHONDONTWRITEBYTECODE=1
+python app.py

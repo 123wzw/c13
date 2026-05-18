@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package trace;
+
+option java_multiple_files = true;
+option java_package = "com.crosslang.trace.proto";
+option java_outer_classname = "TraceServiceProto";
+
+message AttributeValue {
+  oneof value {
+    string string_value = 1;
+    int64 int_value = 2;
+    double double_value = 3;
+    bool bool_value = 4;
+  }
+}
+
+message SpanData {
+  uint64 trace_id = 1;
+  uint64 span_id = 2;
+  uint64 parent_span_id = 3;
+  string name = 4;
+  uint64 start_time_unix_nano = 5;
+  uint64 end_time_unix_nano = 6;
+  map<string, AttributeValue> attributes = 7;
+  int32 status_code = 8;
+  string status_message = 9;
+}
+
+message ExportSpanRequest {
+  SpanData span = 1;
+}
+
+message ExportSpanResponse {
+  bool success = 1;
+}
+
+service TraceService {
+  rpc ExportSpan(SpanData) returns (ExportSpanResponse);
+}
